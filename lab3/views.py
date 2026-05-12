@@ -7,5 +7,16 @@ def home(request):
 
 
 def laptops(request):
-    items = Laptop.objects.all()
-    return render(request, 'lab3/laptops.html', {'items': items})
+    category = request.GET.get('category')
+    laptops = Laptop.objects.all()
+
+    if category:
+        laptops = Laptop.objects.filter(category__categ=category)
+
+    return render(request, 'lab3/laptops.html', {'items': laptops})
+
+def laptop(request):
+    laptop_id = request.GET.get('id')
+
+    item = Laptop.objects.filter(id=laptop_id).first()
+    return render(request, 'lab3/laptop.html', {'item': item})

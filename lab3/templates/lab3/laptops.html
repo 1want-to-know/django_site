@@ -5,12 +5,26 @@
 <h1 class="page-title">Laptops</h1>
 <p class="page-subtitle">{{ items|length }} model{{ items|length|pluralize }} available</p>
 
-<ul class="laptop-list">
-    {% for item in items %}
-    <li class="laptop-item">💻 {{ item.name }}</li>
-    {% empty %}
-    <p class="empty">No laptops in stock yet. Check back soon.</p>
-    {% endfor %}
-</ul>
+<div class="page">
+    <ul class="laptop-list">
+        {% for item in items %}
+        <div class="laptop-card">
+            <img src="{{ item.image.url }}" class="laptop-image">
+            <a class="categ" href="/laptop/?id={{ item.id }}">{{ item.name }}</a>
+            <p>{{ item.price }} Грн</p>
+        </div>
+        {% empty %}
+        <p class="empty">No laptops in stock yet. Check back soon.</p>
+        {% endfor %}
+    </ul>
+    <aside class="sidepage">
+        <h3 class="categ-title">Categories:</h3>
+        <a class="categ" href="?category=Gaming">Gaming</a>
+        <a class="categ" href="?category=Office">Office</a>
+        <a class="categ" href="?category=High Perfomance">High Perfomance</a>
+        <a class="categ" href="?category=Ultrabook">Ultrabook</a>
+        <a class="categ" href="{% url 'laptops' %}">All</a>
+    </aside>
+</div>
 {% endblock %}
 

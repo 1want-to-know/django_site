@@ -1,14 +1,18 @@
 from django.contrib import admin
-from .models import Laptop, People, Delivery
+from .models import Laptop, People, Delivery, Category
 
 @admin.register(Laptop)
 class LaptopAdmin(admin.ModelAdmin):
-    list_display = ('name', 'price', 'created_at', 'updated_at')
+    list_display = ('name', 'price', 'image', 'descriptLaptop', 'characterLaptop', 'category', 'created_at', 'updated_at', 'id')
 
 @admin.register(People)
 class PeopleAdmin(admin.ModelAdmin):
-    list_display = ('nickname', 'email', 'created_at', 'updated_at')
+    list_display = ('nickname', 'email', 'descriptUser', 'created_at', 'updated_at')
 
 @admin.register(Delivery)
 class DeliveryAdmin(admin.ModelAdmin):
     list_display = ('people', 'laptop', 'quantity', 'created_at', 'updated_at')
+
+@admin.register(Category)
+class CategoryAdmin(admin.ModelAdmin):
+    list_display = ('categ',)
