@@ -38,3 +38,24 @@ class Delivery(models.Model):
 
     def __str__(self):
         return f"{self.people} > {self.laptop}"
+
+
+class Rating(models.Model):
+    laptop = models.ForeignKey(Laptop, on_delete=models.CASCADE, related_name='ratings')
+    score = models.PositiveSmallIntegerField()
+    session_key = models.CharField(max_length=40)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        unique_together = ['laptop', 'session_key']
+
+    def __str__(self):
+        return f"{self.laptop.name}: {self.score}"
+
+
+class NewsletterSubscriber(models.Model):
+    email = models.EmailField(unique=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.email

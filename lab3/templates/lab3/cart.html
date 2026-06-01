@@ -1,0 +1,65 @@
+{% extends 'lab3/index.html' %}
+
+{% block content %}
+
+<h1 class="page-title">Shopping Cart</h1>
+
+{% if cart_items %}
+<div class="cart-layout">
+    <div class="cart-items">
+        {% for entry in cart_items %}
+        <div class="cart-item">
+            <img src="{{ entry.laptop.image.url }}" alt="{{ entry.laptop.name }}" class="cart-item-image">
+            <div class="cart-item-info">
+                <h3 class="cart-item-name">{{ entry.laptop.name }}</h3>
+                <p class="cart-item-price">{{ entry.laptop.price }} UAH each</p>
+                <div class="cart-qty">
+                    <form method="post" action="{% url 'update_cart' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="laptop_id" value="{{ entry.laptop.id }}">
+                        <input type="hidden" name="action" value="decrease">
+                        <button type="submit" class="qty-btn">−</button>
+                    </form>
+                    <span class="qty-value">{{ entry.quantity }}</span>
+                    <form method="post" action="{% url 'update_cart' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="laptop_id" value="{{ entry.laptop.id }}">
+                        <input type="hidden" name="action" value="increase">
+                        <button type="submit" class="qty-btn">+</button>
+                    </form>
+                </div>
+                <form method="post" action="{% url 'update_cart' %}" class="cart-remove-form">
+                    {% csrf_token %}
+                    <input type="hidden" name="laptop_id" value="{{ entry.laptop.id }}">
+                    <input type="hidden" name="action" value="remove">
+                    <button type="submit" class="cart-remove-btn">Remove</button>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="cart-summary">
+        <div class="cart-total-row">
+            <p class="cart-total">Total: <strong>{{ total }} UAH</strong></p>
+            <form method="post" action="{% url 'buy_cart' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-buy">Buy</button>
+            </form>
+        </div>
+
+        <ul class="cart-breakdown">
+            {% for entry in cart_items %}
+            <li>
+                <span>{{ entry.laptop.name }}</span>
+                <span>— {{ entry.line_total }} UAH</span>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% else %}
+<p class="empty">Your cart is empty. <a href="{% url 'laptops' %}">Browse laptops</a></p>
+{% endif %}
+
+{% endblock %}

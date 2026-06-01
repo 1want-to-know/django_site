@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Laptop, People, Delivery, Category
+from .models import Laptop, People, Delivery, Category, Rating, NewsletterSubscriber
 
 @admin.register(Laptop)
 class LaptopAdmin(admin.ModelAdmin):
@@ -16,3 +16,13 @@ class DeliveryAdmin(admin.ModelAdmin):
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
     list_display = ('categ',)
+
+
+@admin.register(Rating)
+class RatingAdmin(admin.ModelAdmin):
+    list_display = ('laptop', 'score', 'session_key', 'created_at')
+
+
+@admin.register(NewsletterSubscriber)
+class NewsletterSubscriberAdmin(admin.ModelAdmin):
+    list_display = ('email', 'created_at')
