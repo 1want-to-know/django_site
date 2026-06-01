@@ -1,6 +1,6 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uk">
     <head>
         <meta charset="UTF-8">
         <link rel="stylesheet" href="{% static 'lab3/css/style.css' %}">
@@ -48,12 +48,12 @@
                 <p>support@laptopstore.com</p>
             </div>
             <div class="footer-col footer-newsletter">
-                <h4>Newsletter</h4>
-                <p>Subscribe for updates and offers</p>
+                <h4>Розсилка</h4>
+                <p>Підпишіться на інформаційні листи</p>
                 <form method="post" action="{% url 'subscribe' %}" class="newsletter-form">
                     {% csrf_token %}
                     <input type="email" name="email" placeholder="your@email.com" required class="newsletter-input">
-                    <button type="submit" class="btn newsletter-btn">Subscribe</button>
+                    <button type="submit" class="btn newsletter-btn">Підписатись</button>
                 </form>
             </div>
         </footer>

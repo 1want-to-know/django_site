@@ -156,6 +156,7 @@ footer {
     font-weight: bold;
     color: var(--text-primary);
     margin-bottom: 5px;
+    margin-left: 150px;
 }
 .page-subtitle {
     font-size: 15px;
@@ -236,6 +237,7 @@ footer {
     font-size: larger;
     color: var(--text-primary);
     padding: 5px 25px;
+    margin-top: 18px;
 }
 .btn:active {
     color: var(--text-muted);
@@ -370,27 +372,7 @@ footer {
 .cart-item-name {
     color: var(--text-primary);
     font-size: 1.1rem;
-    margin: 0 0 0.25rem;
-}
-.cart-item-price {
-    font-size: 0.9rem;
-    color: var(--text-muted);
     margin: 0 0 0.75rem;
-}
-.cart-remove-form {
-    margin-top: 0.75rem;
-}
-.cart-remove-btn {
-    background: none;
-    border: none;
-    color: var(--text-muted);
-    font-size: 0.85rem;
-    cursor: pointer;
-    padding: 0;
-    text-decoration: underline;
-}
-.cart-remove-btn:hover {
-    color: #ff7d7d;
 }
 .cart-qty {
     display: flex;

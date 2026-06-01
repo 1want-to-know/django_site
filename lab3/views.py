@@ -98,14 +98,14 @@ def add_to_cart(request):
     laptop = Laptop.objects.filter(id=laptop_id).first()
 
     if not laptop:
-        messages.error(request, 'Product not found.')
+        messages.error(request, 'Товар не знайдено.')
         return redirect('laptops')
 
     cart = _get_cart(request)
     key = str(laptop_id)
     cart[key] = cart.get(key, 0) + 1
     _save_cart(request, cart)
-    messages.success(request, f'"{laptop.name}" added to cart.')
+    messages.success(request, f'«{laptop.name}» додано до кошика.')
     return redirect(_laptop_url(laptop_id))
 
 
@@ -137,11 +137,11 @@ def buy_cart(request):
     items, total = _get_cart_items(request)
 
     if not items:
-        messages.error(request, 'Your cart is empty.')
+        messages.error(request, 'Кошик порожній.')
         return redirect('cart')
 
     _save_cart(request, {})
-    messages.success(request, f'Order placed successfully! Total: {total} UAH')
+    messages.success(request, f'Замовлення на суму {total} Грн оформлено!')
     return redirect('cart')
 
 
@@ -152,17 +152,17 @@ def rate_laptop(request):
     item = Laptop.objects.filter(id=laptop_id).first()
 
     if not item:
-        messages.error(request, 'Product not found.')
+        messages.error(request, 'Товар не знайдено.')
         return redirect('laptops')
 
     try:
         score = int(score)
     except (TypeError, ValueError):
-        messages.error(request, 'Invalid rating.')
+        messages.error(request, 'Некоректна оцінка.')
         return redirect(_laptop_url(laptop_id))
 
     if score < 1 or score > 5:
-        messages.error(request, 'Rating must be between 1 and 5.')
+        messages.error(request, 'Оцінка має бути від 1 до 5.')
         return redirect(_laptop_url(laptop_id))
 
     session_key = _ensure_session_key(request)
@@ -171,7 +171,7 @@ def rate_laptop(request):
         session_key=session_key,
         defaults={'score': score},
     )
-    messages.success(request, 'Thank you for your rating!')
+    messages.success(request, 'Дякуємо за вашу оцінку!')
     return redirect(_laptop_url(laptop_id))
 
 
@@ -180,13 +180,13 @@ def subscribe_newsletter(request):
     email = request.POST.get('email', '').strip()
 
     if not email:
-        messages.error(request, 'Please enter your email to subscribe.')
+        messages.error(request, 'Введіть email для підписки.')
         return redirect(request.META.get('HTTP_REFERER', 'home'))
 
     if NewsletterSubscriber.objects.filter(email=email).exists():
-        messages.info(request, 'This email is already subscribed.')
+        messages.info(request, 'Цей email вже підписаний на розсилку.')
     else:
         NewsletterSubscriber.objects.create(email=email)
-        messages.success(request, 'You have successfully subscribed to the newsletter!')
+        messages.success(request, 'Ви успішно підписались на розсилку!')
 
     return redirect(request.META.get('HTTP_REFERER', 'home'))
